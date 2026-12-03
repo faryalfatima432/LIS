@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+coverage/
+*.log
+npm-debug.log*
+
+# Local environment and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+**/.env.example
+!**/.env.example
+!.env.production
+**/.env.production
+!**/.env.production
+
+# Local tooling and operating system files
+.vercel/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
