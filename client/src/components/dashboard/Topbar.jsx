@@ -7,12 +7,13 @@ import {
   Shield,
   UsersRound,
   UserRound,
+  Menu,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { logout } from "../../features/auth/authSlice";
 import api from "../../services/api";
 
-function Topbar() {
+function Topbar({ onMenuClick }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const menuRef = useRef(null);
@@ -79,13 +80,23 @@ function Topbar() {
 
   return (
     <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 shadow-sm backdrop-blur sm:px-6">
-      <div className="min-w-0">
-        <h2 className="truncate font-semibold tracking-tight text-slate-800">
-          Laboratory Information System
-        </h2>
-        <p className="text-xs text-slate-500">
-          Manage your laboratory operations
-        </p>
+      <div className="flex min-w-0 items-center gap-3">
+        <button
+          type="button"
+          onClick={onMenuClick}
+          aria-label="Open navigation menu"
+          className="rounded-xl border border-purple-100 bg-purple-50 p-2.5 text-[#711871] transition hover:bg-purple-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#711871] lg:hidden"
+        >
+          <Menu size={20} aria-hidden="true" />
+        </button>
+        <div className="min-w-0">
+          <h2 className="truncate font-semibold tracking-tight text-slate-800">
+            Laboratory Information System
+          </h2>
+          <p className="hidden text-xs text-slate-500 sm:block">
+            Manage your laboratory operations
+          </p>
+        </div>
       </div>
 
       <div className="relative ml-3" ref={menuRef}>
