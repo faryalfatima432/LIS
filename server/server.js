@@ -20,10 +20,17 @@ import dashboardRoutes from "./routes/dashboardRoutes.js";
 dotenv.config();
 
 const app = express();
+const configuredClientOrigins = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((url) => url.trim())
+  .filter(Boolean)
+  .map((url) => new URL(url).origin);
 const clientOrigins = [
-  process.env.CLIENT_URL || "http://localhost:5173",
   "http://localhost:5173",
-].map((url) => new URL(url).origin);
+  "http://127.0.0.1:5173",
+  "https://clinisys-frontend.vercel.app",
+  ...configuredClientOrigins,
+];
 
 // Middleware
 app.use(
