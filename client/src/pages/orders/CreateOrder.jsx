@@ -784,32 +784,31 @@ function CreateOrder() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div>
+    <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-xl shadow-purple-950/5">
+      <div className="bg-gradient-to-r from-[#711871] to-[#963b96] px-6 py-5 text-white sm:px-8">
         <button
           type="button"
           onClick={() => navigate("/orders")}
-          className="mb-3 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-blue-600"
+          className="mb-3 inline-flex items-center gap-2 text-sm text-purple-100 transition hover:text-white"
         >
           <ArrowLeft size={17} />
           Back to Orders
         </button>
 
-        <h1 className="text-2xl font-bold text-gray-800">
+        <h1 className="text-2xl font-bold tracking-tight text-white">
           Create Test Order
         </h1>
 
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-1 text-sm text-purple-100">
           Select a patient, add tests, and record payment.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6 bg-purple-50/30 p-4 sm:p-6">
         {/* Patient Information */}
-        <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          <div className="mb-5 flex items-center gap-3">
-            <div className="rounded-lg bg-blue-50 p-2 text-blue-600">
+        <section className="rounded-2xl border border-purple-100 bg-white p-5 shadow-sm">
+          <div className="-mx-5 -mt-5 mb-5 flex items-center gap-3 border-b border-purple-100 bg-purple-50/60 px-5 py-4">
+            <div className="rounded-lg bg-purple-100 p-2 text-[#711871]">
               <UserRound size={21} />
             </div>
 
@@ -824,7 +823,7 @@ function CreateOrder() {
           </div>
 
           {selectedPatient ? (
-            <div className="flex flex-col justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-3 rounded-xl border border-purple-200 bg-purple-50/70 p-4 sm:flex-row sm:items-center">
               <div>
                 <p className="font-semibold text-gray-800">
                   {selectedPatient.fullName}
@@ -840,7 +839,7 @@ function CreateOrder() {
               <button
                 type="button"
                 onClick={() => setSelectedPatient(null)}
-                className="text-sm font-medium text-blue-700 hover:underline"
+                className="text-sm font-semibold text-[#711871] hover:underline"
               >
                 Change Patient
               </button>
@@ -860,11 +859,11 @@ function CreateOrder() {
                     setPatientSearch(event.target.value)
                   }
                   placeholder="Search patient name, ID, or phone..."
-                  className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm outline-none transition focus:border-[#963b96] focus:ring-4 focus:ring-purple-100"
                 />
               </div>
 
-              <div className="mt-3 max-h-64 overflow-y-auto rounded-lg border border-gray-200">
+              <div className="mt-3 max-h-64 overflow-y-auto rounded-xl border border-purple-100">
                 {loadingPatients ? (
                   <p className="p-4 text-center text-sm text-gray-500">
                     Loading patients...
@@ -879,7 +878,7 @@ function CreateOrder() {
                       type="button"
                       key={patient._id}
                       onClick={() => setSelectedPatient(patient)}
-                      className="flex w-full items-center justify-between border-b border-gray-100 px-4 py-3 text-left last:border-0 hover:bg-blue-50"
+                      className="flex w-full items-center justify-between border-b border-gray-100 px-4 py-3 text-left last:border-0 hover:bg-purple-50"
                     >
                       <div>
                         <p className="font-medium text-gray-800">
@@ -890,7 +889,7 @@ function CreateOrder() {
                         </p>
                       </div>
 
-                      <span className="text-xs font-medium text-blue-600">
+                      <span className="text-xs font-semibold text-[#711871]">
                         Select
                       </span>
                     </button>
@@ -902,9 +901,9 @@ function CreateOrder() {
         </section>
 
         {/* Laboratory Tests */}
-        <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          <div className="mb-5 flex items-center gap-3">
-            <div className="rounded-lg bg-purple-50 p-2 text-purple-600">
+        <section className="rounded-2xl border border-purple-100 bg-white p-5 shadow-sm">
+          <div className="-mx-5 -mt-5 mb-5 flex items-center gap-3 border-b border-purple-100 bg-purple-50/60 px-5 py-4">
+            <div className="rounded-lg bg-purple-100 p-2 text-[#711871]">
               <FlaskConical size={21} />
             </div>
 
@@ -929,11 +928,11 @@ function CreateOrder() {
               value={testSearch}
               onChange={(event) => setTestSearch(event.target.value)}
               placeholder="Search test name or code..."
-              className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm outline-none transition focus:border-[#963b96] focus:ring-4 focus:ring-purple-100"
             />
           </div>
 
-          <div className="max-h-80 overflow-y-auto rounded-lg border border-gray-200">
+          <div className="max-h-80 overflow-y-auto rounded-xl border border-purple-100">
             {loadingTests ? (
               <p className="p-4 text-center text-sm text-gray-500">
                 Loading tests...
@@ -951,14 +950,14 @@ function CreateOrder() {
                 return (
                   <label
                     key={test._id}
-                    className="flex cursor-pointer items-center justify-between gap-3 border-b border-gray-100 px-4 py-3 last:border-0 hover:bg-gray-50"
+                    className="flex cursor-pointer items-center justify-between gap-3 border-b border-gray-100 px-4 py-3 last:border-0 hover:bg-purple-50/60"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <input
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => toggleTest(test)}
-                        className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                        className="h-4 w-4 rounded border-gray-300 text-[#711871] focus:ring-[#963b96]"
                       />
 
                       <div className="min-w-0">
@@ -1032,9 +1031,9 @@ function CreateOrder() {
         </section>
 
         {/* Billing */}
-        <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          <div className="mb-5 flex items-center gap-3">
-            <div className="rounded-lg bg-green-50 p-2 text-green-600">
+        <section className="rounded-2xl border border-purple-100 bg-white p-5 shadow-sm">
+          <div className="-mx-5 -mt-5 mb-5 flex items-center gap-3 border-b border-purple-100 bg-purple-50/60 px-5 py-4">
+            <div className="rounded-lg bg-purple-100 p-2 text-[#711871]">
               <Receipt size={21} />
             </div>
 
@@ -1061,7 +1060,7 @@ function CreateOrder() {
                 step="0.01"
                 value={discount}
                 onChange={(event) => setDiscount(event.target.value)}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#963b96] focus:ring-4 focus:ring-purple-100"
               />
             </div>
 
@@ -1077,7 +1076,7 @@ function CreateOrder() {
                 step="0.01"
                 value={amountPaid}
                 onChange={(event) => setAmountPaid(event.target.value)}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-blue-500"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#963b96] focus:ring-4 focus:ring-purple-100"
               />
             </div>
 
@@ -1089,7 +1088,7 @@ function CreateOrder() {
               <select
                 value={paymentMethod}
                 onChange={(event) => setPaymentMethod(event.target.value)}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-blue-500"
+                className="order-payment-select w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#963b96] focus:ring-4 focus:ring-purple-100"
               >
                 <option value="Cash">Cash</option>
                 <option value="Card">Card</option>
@@ -1104,7 +1103,7 @@ function CreateOrder() {
                 Remaining Balance
               </label>
 
-              <div className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2.5 font-semibold text-gray-800">
+              <div className="rounded-xl border border-purple-100 bg-purple-50/60 px-4 py-3 text-sm font-semibold text-gray-800">
                 {formatAmount(remainingBalance)}
               </div>
             </div>
@@ -1121,11 +1120,11 @@ function CreateOrder() {
               onChange={(event) => setNotes(event.target.value)}
               placeholder="Enter any additional information..."
               maxLength={1000}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2.5 outline-none focus:border-blue-500"
+              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#963b96] focus:ring-4 focus:ring-purple-100"
             />
           </div>
 
-          <div className="mt-6 rounded-lg bg-gray-50 p-4">
+          <div className="mt-6 rounded-xl border border-purple-100 bg-purple-50/60 p-4">
             <h3 className="mb-3 font-semibold text-gray-800">
               Order Summary
             </h3>
@@ -1147,7 +1146,7 @@ function CreateOrder() {
                 <span className="font-semibold text-gray-800">
                   Total Amount
                 </span>
-                <span className="text-lg font-bold text-blue-700">
+                <span className="text-lg font-bold text-[#711871]">
                   {formatAmount(totalAmount)}
                 </span>
               </div>
@@ -1175,7 +1174,7 @@ function CreateOrder() {
             type="button"
             onClick={() => navigate("/orders")}
             disabled={submitting}
-            className="rounded-lg border border-gray-300 px-5 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+            className="rounded-xl border border-purple-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-purple-50 disabled:opacity-50"
           >
             Cancel
           </button>
@@ -1187,7 +1186,7 @@ function CreateOrder() {
               selectedTests.length === 0 ||
               !selectedPatient
             }
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#711871] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#5c155c] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Save size={18} />
             {submitting ? "Creating Order..." : "Create Test Order"}

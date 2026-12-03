@@ -319,32 +319,39 @@ const TestForm = () => {
   };
 
   const inputClass =
-    "w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#963b96] focus:ring-4 focus:ring-purple-100";
 
   if (loading) {
-    return <div className="p-8 text-center text-gray-500">Loading test...</div>;
+    return (
+      <div className="rounded-2xl border border-purple-100 bg-white p-8 text-center text-slate-500 shadow-sm">
+        Loading test...
+      </div>
+    );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+    <form
+      onSubmit={handleSubmit}
+      className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-xl shadow-purple-950/5"
+    >
+      <div className="flex flex-col justify-between gap-3 bg-gradient-to-r from-[#711871] to-[#963b96] px-6 py-5 text-white sm:flex-row sm:items-center sm:px-8">
         <div>
           <button
             type="button"
             onClick={() => navigate("/tests")}
-            className="mb-3 flex items-center gap-2 text-sm text-gray-500 hover:text-blue-600"
+            className="mb-3 flex items-center gap-2 text-sm text-purple-100 transition hover:text-white"
           >
             <ArrowLeft size={16} />
             Back to Test Catalog
           </button>
 
-          <h1 className="text-2xl font-bold text-gray-800">
+          <h1 className="text-2xl font-bold tracking-tight text-white">
             {isEditing
               ? canManageTests ? "Edit Laboratory Test" : "Laboratory Test Details"
               : "Register New Test"}
           </h1>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-purple-100">
             {canManageTests
               ? "Enter test information, pricing and reportable parameters."
               : "Review test information and configured reference ranges."}
@@ -355,7 +362,7 @@ const TestForm = () => {
           <button
             type="submit"
             disabled={saving}
-            className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+            className="flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#711871] shadow-sm transition hover:bg-purple-50 disabled:opacity-60"
           >
             <Save size={17} />
             {saving ? "Saving..." : isEditing ? "Update Test" : "Save Test"}
@@ -363,10 +370,10 @@ const TestForm = () => {
         )}
       </div>
 
-      <fieldset disabled={!canManageTests} className="space-y-6 disabled:opacity-80">
+      <fieldset disabled={!canManageTests} className="space-y-6 bg-purple-50/30 p-4 disabled:opacity-80 sm:p-6">
       {/* Basic information */}
-      <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-        <h2 className="mb-5 text-lg font-semibold text-gray-800">
+      <section className="rounded-2xl border border-purple-100 bg-white p-5 shadow-sm">
+        <h2 className="mb-5 text-lg font-semibold text-[#5c155c]">
           1. Test Information
         </h2>
 
@@ -520,10 +527,10 @@ const TestForm = () => {
       </section>
 
       {/* Parameters */}
-      <section className="space-y-5 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <section className="space-y-5 rounded-2xl border border-purple-100 bg-white p-5 shadow-sm">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-lg font-semibold text-gray-800">
+            <h2 className="text-lg font-semibold text-[#5c155c]">
               2. Test Parameters
             </h2>
             <p className="mt-1 text-sm text-gray-500">
@@ -534,7 +541,7 @@ const TestForm = () => {
           <button
             type="button"
             onClick={addParameter}
-            className="flex items-center justify-center gap-2 rounded-lg border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50"
+            className="flex items-center justify-center gap-2 rounded-xl border border-purple-200 px-4 py-2 text-sm font-semibold text-[#711871] transition hover:bg-purple-50"
           >
             <Plus size={17} />
             Add Parameter
@@ -544,7 +551,7 @@ const TestForm = () => {
         {form.parameters.map((parameter, parameterIndex) => (
           <div
             key={parameterIndex}
-            className="space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4"
+            className="space-y-4 rounded-xl border border-purple-100 bg-purple-50/50 p-4"
           >
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-gray-800">
@@ -621,7 +628,7 @@ const TestForm = () => {
             </div>
 
             {/* Reference ranges */}
-            <div className="rounded-lg border border-gray-200 bg-white p-4">
+            <div className="rounded-xl border border-purple-100 bg-white p-4">
               <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                 <h4 className="text-sm font-semibold text-gray-800">
                   Reference Ranges
@@ -630,7 +637,7 @@ const TestForm = () => {
                 <button
                   type="button"
                   onClick={() => addRange(parameterIndex)}
-                  className="text-sm font-medium text-blue-600 hover:text-blue-700"
+                  className="text-sm font-semibold text-[#711871] hover:text-[#5c155c]"
                 >
                   + Add Reference Range
                 </button>
@@ -639,7 +646,7 @@ const TestForm = () => {
               {parameter.referenceRanges.map((range, rangeIndex) => (
                 <div
                   key={rangeIndex}
-                  className="mb-3 grid grid-cols-1 gap-3 rounded-lg bg-gray-50 p-3 sm:grid-cols-2 lg:grid-cols-3"
+                  className="mb-3 grid grid-cols-1 gap-3 rounded-xl bg-purple-50/60 p-3 sm:grid-cols-2 lg:grid-cols-3"
                 >
                   <select
                     className={inputClass}
@@ -766,11 +773,11 @@ const TestForm = () => {
       </section>
       </fieldset>
 
-      <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
+      <div className="flex flex-col-reverse justify-end gap-3 border-t border-purple-100 bg-white p-4 sm:flex-row sm:p-6">
         <button
           type="button"
           onClick={() => navigate("/tests")}
-          className="rounded-lg border border-gray-300 px-5 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
+          className="rounded-xl border border-purple-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-purple-50"
         >
           Cancel
         </button>
@@ -779,7 +786,7 @@ const TestForm = () => {
           <button
             type="submit"
             disabled={saving}
-            className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+            className="flex items-center justify-center gap-2 rounded-xl bg-[#711871] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#5c155c] disabled:opacity-60"
           >
             <Save size={17} />
             {saving ? "Saving..." : isEditing ? "Update Test" : "Save Test"}

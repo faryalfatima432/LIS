@@ -20,14 +20,15 @@ import dashboardRoutes from "./routes/dashboardRoutes.js";
 dotenv.config();
 
 const app = express();
-const clientOrigin = new URL(
-  process.env.CLIENT_URL || "http://localhost:5173"
-).origin;
+const clientOrigins = [
+  process.env.CLIENT_URL || "http://localhost:5173",
+  "http://localhost:5173",
+].map((url) => new URL(url).origin);
 
 // Middleware
 app.use(
   cors({
-    origin: clientOrigin,
+    origin: clientOrigins,
     credentials: true,
   })
 );

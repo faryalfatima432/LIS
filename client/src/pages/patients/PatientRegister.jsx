@@ -105,46 +105,43 @@ function PatientRegister() {
   };
 
   const inputClass =
-    "w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#963b96] focus:ring-4 focus:ring-purple-100";
 
   const labelClass =
     "mb-2 block text-sm font-semibold text-slate-700";
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-xl shadow-purple-950/5">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-[#711871] to-[#963b96] px-6 py-5 text-white sm:px-8">
         <div>
           <Link
             to="/patients"
-            className="mb-3 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600"
+            className="mb-3 inline-flex items-center gap-2 text-sm text-purple-100 transition hover:text-white"
           >
             <ArrowLeft size={17} />
             Back to Patients
           </Link>
 
-          <h1 className="text-2xl font-bold text-slate-800">
+          <h1 className="text-2xl font-bold tracking-tight text-white">
             Patient Registration
           </h1>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-purple-100">
             Enter patient information to create a new laboratory record.
           </p>
         </div>
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-white ring-1 ring-white/15">
           <UserRound size={25} />
         </div>
       </div>
 
-      {/* Form */}
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6 bg-purple-50/30 p-4 sm:p-6">
 
         {/* Personal Information */}
-        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-6 py-4">
-            <div className="rounded-lg bg-blue-100 p-2 text-blue-600">
+        <section className="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+          <div className="flex items-center gap-3 border-b border-purple-100 bg-purple-50/60 px-6 py-4">
+            <div className="rounded-lg bg-purple-100 p-2 text-[#711871]">
               <UserRound size={20} />
             </div>
 
@@ -237,9 +234,9 @@ function PatientRegister() {
         </section>
 
         {/* Contact Information */}
-        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-6 py-4">
-            <div className="rounded-lg bg-green-100 p-2 text-green-600">
+        <section className="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm">
+          <div className="flex items-center gap-3 border-b border-purple-100 bg-purple-50/60 px-6 py-4">
+            <div className="rounded-lg bg-purple-100 p-2 text-[#711871]">
               <Activity size={20} />
             </div>
 
@@ -316,7 +313,7 @@ function PatientRegister() {
         </section>
 
         {/* Notice */}
-        <div className="rounded-lg border border-blue-100 bg-blue-50 p-4 text-sm text-blue-800">
+        <div className="rounded-xl border border-purple-100 bg-purple-50/70 p-4 text-sm text-[#5c155c]">
           <strong>Patient ID:</strong> The system will automatically
           generate a unique Patient ID after successful registration.
         </div>
@@ -327,7 +324,7 @@ function PatientRegister() {
             type="button"
             onClick={handleReset}
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-purple-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-purple-50 disabled:opacity-50"
           >
             <RotateCcw size={17} />
             Reset Form
@@ -336,7 +333,7 @@ function PatientRegister() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#711871] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#5c155c] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Save size={17} />
             {saving ? "Registering..." : "Register Patient"}
