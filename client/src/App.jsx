@@ -1,6 +1,7 @@
 
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { useEffect } from "react";
 
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
@@ -28,9 +29,41 @@ import DashboardLayout from "./layouts/DashboardLayout";
 
 
 function App() {
+  const { pathname } = useLocation();
   const isAuthenticated = useSelector(
     (state) => state.auth.isAuthenticated
   );
+
+  useEffect(() => {
+    const routeTitles = [
+      [/^\/login\/?$/, "Sign In"],
+      [/^\/dashboard\/?$/, "Dashboard"],
+      [/^\/profile\/?$/, "My Profile"],
+      [/^\/users\/?$/, "User Management"],
+      [/^\/patients\/new\/?$/, "Patient Registration"],
+      [/^\/patients\/[^/]+\/edit\/?$/, "Edit Patient"],
+      [/^\/patients\/[^/]+\/?$/, "Patient Details"],
+      [/^\/patients\/?$/, "Patient Management"],
+      [/^\/tests\/new\/?$/, "Add Laboratory Test"],
+      [/^\/tests\/[^/]+\/?$/, "Laboratory Test Details"],
+      [/^\/tests\/?$/, "Test Catalog"],
+      [/^\/orders\/new\/?$/, "Create Test Order"],
+      [/^\/orders\/[^/]+\/?$/, "Order Details"],
+      [/^\/orders\/?$/, "Test Orders"],
+      [/^\/samples\/[^/]+\/?$/, "Sample Details"],
+      [/^\/samples\/?$/, "Sample Management"],
+      [/^\/results\/entry\/[^/]+\/?$/, "Enter Result"],
+      [/^\/results\/[^/]+\/?$/, "Result Details"],
+      [/^\/results\/?$/, "Result Management"],
+      [/^\/reports\/?$/, "Report Management"],
+      [/^\/settings\/?$/, "Settings"],
+    ];
+    const pageTitle =
+      routeTitles.find(([pattern]) => pattern.test(pathname))?.[1] ||
+      "Laboratory Information System";
+
+    document.title = `${pageTitle} | LIS System`;
+  }, [pathname]);
 
   return (
     <Routes>

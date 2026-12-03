@@ -28,6 +28,12 @@ textarea {
   font: inherit;
 }
 
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
 button:not(:disabled) {
   cursor: pointer;
 }

@@ -96,7 +96,7 @@ function Home() {
 
         <div className="bg-gradient-to-r from-medical-700 to-medical-500 rounded-2xl p-8 md:p-12 text-white">
 
-          <p className="text-blue-100 font-medium mb-3">
+          <p className="text-medical-100 font-medium mb-3">
             STANDALONE LABORATORY MANAGEMENT
           </p>
 
@@ -104,7 +104,7 @@ function Home() {
             Welcome to LIS
           </h2>
 
-          <p className="text-blue-100 max-w-2xl leading-7">
+          <p className="text-medical-100 max-w-2xl leading-7">
             A centralized laboratory information system designed
             to manage patients, test orders, samples, laboratory
             results and real analyzer integration.
@@ -146,7 +146,7 @@ function Home() {
             <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
 
               <div className="flex justify-between items-center">
-                <div className="bg-blue-50 text-blue-600 p-3 rounded-lg">
+                <div className="bg-medical-50 text-medical-600 p-3 rounded-lg">
                   <FaServer size={25} />
                 </div>
 
